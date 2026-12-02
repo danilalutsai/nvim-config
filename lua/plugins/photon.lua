@@ -113,8 +113,8 @@ local function apply_colors()
     ['@markup.italic'] = { fg = c.foreground },
     ['@markup.strikethrough'] = { fg = c.types },
     ['@markup.raw'] = { fg = c.types },
-    ['@markup.raw.markdown_inline'] = { fg = c.green }, -- `inline code`
-    ['@markup.raw.block'] = { fg = c.types },
+    ['@markup.raw.markdown_inline'] = { fg = c.foreground }, -- `inline code`
+    ['@markup.raw.block'] = { fg = c.foreground }, -- ``` fenced code ```
     ['@markup.link'] = { fg = c.foreground },
     ['@markup.link.label'] = { fg = c.foreground },
     ['@markup.link.url'] = { fg = c.types },
