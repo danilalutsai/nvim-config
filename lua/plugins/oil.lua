@@ -1,11 +1,10 @@
 vim.pack.add {
   "https://github.com/stevearc/oil.nvim",
-  "https://github.com/nvim-mini/mini.icons",
 }
 
 local oil = require "oil"
 
--- Keep filenames neutral; icons use mini.icons colors.
+-- Keep filenames neutral; icons use nvim-web-devicons colors.
 local colors = {
   foreground = "#c6c6c6",
   surface = "#1c1c1c",
@@ -226,7 +225,7 @@ oil.setup({
       local home_dir = vim.fn.expand("~"):gsub("/+$", "")
       return dir ~= nil and dir:gsub("/+$", "") == home_dir
     end,
-    -- Give names neutral colors independently of mini.icons' glyph colors.
+    -- Give names neutral colors independently of the icon colors.
     highlight_filename = function(entry, is_hidden, _is_link_target, is_link_orphan)
       -- Dotfiles stay dimmed, orphan links keep their error color.
       if is_hidden or is_link_orphan then

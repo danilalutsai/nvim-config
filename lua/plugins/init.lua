@@ -1,6 +1,7 @@
 local plugins = {
   'gitsigns',
-  'photon', -- Switch back to 'milka-simple' to restore the previous theme.
+  'catppuccin', -- Switch back to 'photon' to restore the previous theme.
+  'devicons',
   'lualine',
   'mini',
   'surround',
@@ -28,7 +29,6 @@ local plugins = {
   'vim-tmux-navigator',
   'markdown-preview',
   'colorizer',
-  'matchup',
 }
 
 for _, name in ipairs(plugins) do

@@ -26,3 +26,10 @@
 ((identifier) @constant.builtin
   (#any-of? @constant.builtin "NaN" "Infinity")
   (#set! priority 150))
+
+; Quotes take the plain text color, apart from the string body.
+((string ["\"" "'"] @punctuation.milka_quote)
+  (#set! priority 110))
+
+((template_string "`" @punctuation.milka_quote)
+  (#set! priority 110))
