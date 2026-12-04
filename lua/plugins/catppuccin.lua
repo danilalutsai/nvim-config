@@ -83,7 +83,12 @@ require('catppuccin').setup {
       ['@type.builtin'] = { fg = colors.text },
       ['@property.css'] = { fg = colors.text },
       ['@property.scss'] = { fg = colors.text },
-      ['@variable.builtin'] = { fg = colors.red },
+      -- this, super, self, console, document, window and other built-in globals.
+      -- The milka_* captures come from after/queries/ecma/highlights.scm.
+      ['@variable.builtin'] = { fg = colors.teal },
+      ['@variable.milka_red'] = { fg = colors.teal },
+      ['@variable.milka_console'] = { fg = colors.teal },
+      ['@lsp.typemod.variable.defaultLibrary'] = { fg = colors.teal },
       ['@variable.parameter'] = { fg = colors.maroon },
       ['@variable.parameter.builtin'] = { fg = colors.maroon },
       ['@lsp.type.parameter'] = { fg = colors.maroon },
