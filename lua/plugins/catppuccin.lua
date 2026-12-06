@@ -87,7 +87,7 @@ require('catppuccin').setup {
       -- The milka_* captures come from after/queries/ecma/highlights.scm.
       ['@variable.builtin'] = { fg = colors.teal },
       ['@variable.milka_red'] = { fg = colors.teal },
-      ['@variable.milka_console'] = { fg = colors.teal },
+      ['@variable.milka_console'] = { fg = colors.text },
       ['@lsp.typemod.variable.defaultLibrary'] = { fg = colors.teal },
       ['@variable.parameter'] = { fg = colors.maroon },
       ['@variable.parameter.builtin'] = { fg = colors.maroon },
@@ -108,6 +108,7 @@ require('catppuccin').setup {
       markdownLinkText = { fg = colors.blue, style = {} },
       ['@string.special.url'] = { fg = colors.blue, style = {} },
       ['@markup.link.url'] = { fg = colors.blue, style = {} },
+      ['@string.special.url.comment'] = { fg = colors.overlay0, style = {} }, -- links inside comments
       ['@markup.underline'] = { style = {} },
       ['MatchParen'] = { fg = "#ffab70", bg = "#54351e", bold = true },
       Pmenu = { fg = colors.text, bg = colors.base },

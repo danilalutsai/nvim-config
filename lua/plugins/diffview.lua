@@ -4,8 +4,8 @@ vim.pack.add { 'https://github.com/sindrets/diffview.nvim' }
 local function set_diffview_colors()
   -- Changes are marked by photon's regular foreground on a dark green/red
   -- background. photon.lua sets the same values; keep the two in sync.
-  local add = { fg = "#002913", bg = "#8de0b3" }
-  local delete = { fg = "#3d0009", bg = "#eba9b3" }
+  local add = { bg = "#002913" }
+  local delete = { bg = "#3d0009" }
 
   -- Side-by-side diffs (vimdiff, :Gvdiffsplit, diffview)
   vim.api.nvim_set_hl(0, "DiffAdd", add)
