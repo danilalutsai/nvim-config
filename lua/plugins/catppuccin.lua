@@ -77,6 +77,8 @@ require('catppuccin').setup {
       ['@tag.builtin'] = { fg = colors.mauve },
       htmlTagName = { fg = colors.mauve },
       ['@lsp.type.class'] = { fg = colors.yellow },
+      ['@lsp.type.interface'] = { fg = colors.yellow },
+      ['@lsp.type.type'] = { fg = colors.yellow },
       ['@lsp.typemod.type.declaration'] = { fg = colors.yellow },
       ['@lsp.typemod.interface.declaration'] = { fg = colors.yellow },
       ['@lsp.mod.defaultLibrary'] = { fg = colors.text },
@@ -113,7 +115,7 @@ require('catppuccin').setup {
       ['@markup.link.url'] = { fg = colors.blue, style = {} },
       ['@string.special.url.comment'] = { fg = colors.overlay0, style = {} }, -- links inside comments
       ['@markup.underline'] = { style = {} },
-      ['MatchParen'] = { fg = "#ffab70", bg = "#54351e", bold = true },
+      ['MatchParen'] = { fg = "#ffd500", bg = "#635408", bold = true },
       Pmenu = { fg = colors.text, bg = colors.base },
       PmenuSel = { bg = colors.surface0, style = {} },
       PmenuMatchSel = { style = {} },
