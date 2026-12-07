@@ -115,7 +115,7 @@ require('catppuccin').setup {
       ['@markup.link.url'] = { fg = colors.blue, style = {} },
       ['@string.special.url.comment'] = { fg = colors.overlay0, style = {} }, -- links inside comments
       ['@markup.underline'] = { style = {} },
-      ['MatchParen'] = { fg = "#ffd500", bg = "#635408", bold = true },
+      ['MatchParen'] = { fg = "#ffd500", bold = true },
       Pmenu = { fg = colors.text, bg = colors.base },
       PmenuSel = { bg = colors.surface0, style = {} },
       PmenuMatchSel = { style = {} },
