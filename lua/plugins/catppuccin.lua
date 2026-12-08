@@ -105,7 +105,7 @@ require('catppuccin').setup {
       ['@punctuation'] = { fg = colors.text },
       ['@punctuation.bracket'] = { fg = colors.text },
       ['@punctuation.delimiter'] = { fg = colors.text },
-      ['@punctuation.special'] = { fg = colors.text },
+      ['@punctuation.special'] = { fg = colors.pink },
       ['@punctuation.milka_quote'] = { fg = colors.text },
       ['@tag.delimiter'] = { fg = colors.text },
 
