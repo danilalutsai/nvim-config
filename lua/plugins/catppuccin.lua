@@ -92,7 +92,7 @@ require('catppuccin').setup {
       -- The milka_* captures come from after/queries/ecma/highlights.scm.
       ['@variable.builtin'] = { fg = colors.teal },
       ['@variable.milka_red'] = { fg = colors.teal },
-      ['@variable.milka_console'] = { fg = colors.text },
+      ['@variable.milka_console'] = { fg = colors.teal },
       ['@lsp.typemod.variable.defaultLibrary'] = { fg = colors.teal },
       ['@variable.parameter'] = { fg = colors.maroon },
       ['@variable.parameter.builtin'] = { fg = colors.maroon },
