@@ -410,3 +410,93 @@ if startup_arg:match("^oil://") or vim.fn.isdirectory(startup_arg) == 1 then
     end,
   })
 end
+
+-- Safety net for watch_for_changes. Oil's watcher drops events that arrive
+-- while a listing has unsaved edits or a save is running, and macOS can
+-- coalesce or miss directory events, so a listing could stay stale until :w.
+-- Two checks keep every visible listing current, however it was opened:
+--   * entering an oil window / Neovim regaining focus: rerender right away;
+--   * every second: rerender only when the folder's entries really changed.
+-- Listings with unsaved edits are never touched.
+local oil_view = require("oil.view")
+local oil_loading = require("oil.loading")
+local oil_mutator = require("oil.mutator")
+
+local function dir_signature(dir)
+  local names = {}
+  local handle = vim.uv.fs_scandir(dir)
+  if not handle then
+    return nil
+  end
+  while true do
+    local name, kind = vim.uv.fs_scandir_next(handle)
+    if not name then
+      break
+    end
+    names[#names + 1] = name .. "\0" .. (kind or "")
+  end
+  table.sort(names)
+  return table.concat(names, "\n")
+end
+
+local function refresh_oil_buffer(bufnr, force)
+  if not vim.api.nvim_buf_is_valid(bufnr)
+    or vim.bo[bufnr].filetype ~= "oil"
+    or vim.bo[bufnr].modified
+    or oil_loading.is_loading(bufnr)
+    or oil_mutator.is_mutating()
+  then
+    return
+  end
+  local dir = oil.get_current_dir(bufnr)
+  if not dir then
+    return
+  end
+  local signature = dir_signature(dir)
+  if not force and signature == vim.b[bufnr].oil_auto_signature then
+    return
+  end
+  local first_check = vim.b[bufnr].oil_auto_signature == nil
+  vim.b[bufnr].oil_auto_signature = signature
+  -- The first look at a listing only records it, unless asked to refresh.
+  if first_check and not force then
+    return
+  end
+  oil_view.render_buffer_async(bufnr)
+end
+
+local function visible_oil_buffers()
+  local seen, list = {}, {}
+  for _, winid in ipairs(vim.api.nvim_list_wins()) do
+    local bufnr = vim.api.nvim_win_get_buf(winid)
+    if not seen[bufnr] and vim.bo[bufnr].filetype == "oil" then
+      seen[bufnr] = true
+      list[#list + 1] = bufnr
+    end
+  end
+  return list
+end
+
+local oil_refresh_group = vim.api.nvim_create_augroup("OilAutoRefresh", { clear = true })
+
+vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "FocusGained", "TermLeave", "ShellCmdPost" }, {
+  group = oil_refresh_group,
+  callback = function()
+    vim.schedule(function()
+      for _, bufnr in ipairs(visible_oil_buffers()) do
+        refresh_oil_buffer(bufnr, true)
+      end
+    end)
+  end,
+})
+
+if _G.oil_auto_refresh_timer then
+  _G.oil_auto_refresh_timer:stop()
+  _G.oil_auto_refresh_timer:close()
+end
+_G.oil_auto_refresh_timer = vim.uv.new_timer()
+_G.oil_auto_refresh_timer:start(1000, 1000, vim.schedule_wrap(function()
+  for _, bufnr in ipairs(visible_oil_buffers()) do
+    refresh_oil_buffer(bufnr, false)
+  end
+end))

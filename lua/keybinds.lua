@@ -209,14 +209,61 @@ do
 
   -- Window commands
   vim.keymap.set('n', '<C-w>v', '<cmd>vnew<CR>', { desc = 'Open new vertical window' })
-  vim.keymap.set('n', '<C-w>s', '<cmd>new<CR>', { desc = 'Open new horizontal window' })
+  vim.keymap.set('n', '<C-w>V', '<cmd>new<CR>', { desc = 'Open new horizontal window' })
+  -- Splits only through <C-w>v / <C-w>V: switch off the built-in ones.
+  -- New empty buffer in the current window (no split).
+  vim.keymap.set('n', '<C-w>n', '<cmd>enew<CR>', { desc = 'Open new buffer in this window' })
+  vim.keymap.set('n', '<C-w><C-n>', '<Nop>')
+  vim.keymap.set('n', '<C-w>s', '<Nop>')
+  vim.keymap.set('n', '<C-w><C-s>', '<Nop>')
+  vim.keymap.set('n', '<C-w>S', '<Nop>')
+
+  -- Close every window on screen together with its buffer, then show the most
+  -- recent listed buffer that was not on screen, or the start screen if none.
+  -- A buffer with unsaved changes is kept (hidden) instead of being deleted.
   vim.keymap.set('n', '<C-w>x', function()
     if vim.fn.tabpagenr('$') > 1 then
       vim.cmd.tabclose()
+      return
+    end
+
+    local shown = {}
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+      shown[vim.api.nvim_win_get_buf(win)] = true
+    end
+
+    local target, last_used = nil, -1
+    for _, info in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+      if not shown[info.bufnr] and info.lastused > last_used then
+        target, last_used = info.bufnr, info.lastused
+      end
+    end
+
+    vim.cmd('silent! only')
+    if target then
+      vim.api.nvim_set_current_buf(target)
     else
       vim.cmd.enew()
     end
-  end, { desc = 'Close current tab' })
+
+    local kept = 0
+    for buf in pairs(shown) do
+      if vim.api.nvim_buf_is_valid(buf) and buf ~= vim.api.nvim_get_current_buf() then
+        if vim.bo[buf].modified then
+          kept = kept + 1
+        else
+          pcall(vim.api.nvim_buf_delete, buf, {})
+        end
+      end
+    end
+
+    if not target then
+      vim.cmd.intro()
+    end
+    if kept > 0 then
+      vim.notify(kept .. ' buffer(s) with unsaved changes kept open', vim.log.levels.WARN)
+    end
+  end, { desc = 'Close all windows and their buffers' })
   -- Start with <C-w>, then press or hold a resize key (no <C-w>) to repeat.
   -- The keys stay mapped buffer-locally until one second passes without a
   -- resize; existing buffer mappings are restored afterwards. No on_key check:
