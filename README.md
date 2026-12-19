@@ -14,7 +14,7 @@ versions pinned in `nvim-pack-lock.json`.
 
 ## Plugins
 
-- **Theme and UI:** photon.vim with custom colors, lualine, fidget, mini.icons, nvim-colorizer
+- **Theme and UI:** photon.vim with custom colors, lualine, mini.icons, nvim-colorizer
 - **LSP:** Mason and native `vim.lsp` for TypeScript, Vue, Tailwind, HTML, CSS, Emmet, Python and Lua
 - **Completion:** blink.cmp, LuaSnip, friendly-snippets
 - **Formatting:** conform, run manually with `<leader>f`

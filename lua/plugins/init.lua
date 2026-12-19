@@ -8,7 +8,6 @@ local plugins = {
   'plenary',
   'telescope-ui-select',
   'telescope',
-  'fidget',
   'mason',
   'mason-lspconfig',
   'nvim-lspconfig',

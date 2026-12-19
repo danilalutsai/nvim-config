@@ -101,14 +101,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("gra", vim.lsp.buf.code_action, "[G]oto Code [A]ction", { "n", "x" })
     map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
-    -- Organize / remove unused imports (very handy in React files)
-    map("<leader>co", function()
-      vim.lsp.buf.code_action({
-        apply = true,
-        context = { only = { "source.organizeImports" }, diagnostics = {} },
-      })
-    end, "[C]ode [O]rganize imports")
-
     local client = vim.lsp.get_client_by_id(event.data.client_id)
 
     if enable_document_highlight and client and client:supports_method("textDocument/documentHighlight", event.buf) then
@@ -358,10 +350,8 @@ local servers = {
 
         workspace = {
           checkThirdParty = false,
-          library = vim.tbl_extend("force", vim.api.nvim_get_runtime_file("", true), {
-            "${3rd}/luv/library",
-            "${3rd}/busted/library",
-          }),
+          -- Only Neovim's own files; adding every plugin makes loading slow.
+          library = { vim.env.VIMRUNTIME, "${3rd}/luv/library" },
         },
       })
     end,
