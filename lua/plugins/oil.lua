@@ -185,6 +185,21 @@ local function clipboard_paste(move)
     move and "move of" or "copy of", #lines, #lines == 1 and "entry" or "entries"))
 end
 
+-- Fugitive's commit message window runs `set bufhidden=wipe`, which also changes
+-- the global value. Oil resets files opened from the preview to that global
+-- value, so after a commit every such file would close (or ask to save) when
+-- Oil opens. Put the default back first: register this before oil.setup,
+-- because Oil does its reset on the same events.
+vim.go.bufhidden = ""
+vim.api.nvim_create_autocmd({ "BufWinEnter", "WinNew", "WinEnter" }, {
+  group = vim.api.nvim_create_augroup("OilGlobalBufhidden", { clear = true }),
+  callback = function()
+    if vim.go.bufhidden ~= "" then
+      vim.go.bufhidden = ""
+    end
+  end,
+})
+
 oil.setup({
   default_file_explorer = true,
 
@@ -296,10 +311,46 @@ oil.setup({
   },
 })
 
+-- From the preview window, go back to the listing next to it instead of opening
+-- a second one over the file. The file stays a temporary preview: only <CR> or
+-- <Tab> opens it for real. Returns false when there is no such listing.
+local function focus_listing_from_preview()
+  local winid = vim.api.nvim_get_current_win()
+  if not vim.w[winid].oil_preview then
+    return false
+  end
+
+  local oil_win = vim.w[winid].oil_source_win
+  if oil_win
+    and vim.api.nvim_win_is_valid(oil_win)
+    and vim.bo[vim.api.nvim_win_get_buf(oil_win)].filetype == "oil"
+  then
+    vim.api.nvim_set_current_win(oil_win)
+    return true
+  end
+
+  -- The listing is gone, so this is a regular window with an open file now.
+  -- Oil loads previews with bufhidden=wipe; undo that or the file would close.
+  local bufnr = vim.api.nvim_win_get_buf(winid)
+  if vim.b[bufnr].oil_preview_buffer then
+    vim.b[bufnr].oil_preview_buffer = nil
+    vim.bo[bufnr].bufhidden = ""
+    vim.bo[bufnr].buflisted = true
+  end
+  vim.wo[winid].previewwindow = false
+  vim.w[winid].oil_preview = nil
+  vim.w[winid].oil_source_win = nil
+  vim.w[winid].oil_entry_id = nil
+  return false
+end
+
 -- Open Oil with the preview split already up. oil.open takes the preview opts
 -- itself and runs the callback once the buffer has loaded, so there's no need
 -- to poll for the cursor entry.
 local function open_oil_with_preview()
+  if focus_listing_from_preview() then
+    return
+  end
   oil.open(nil, { preview = { vertical = true } }, function(err)
     if not err then
       initialize_oil_line_numbers()

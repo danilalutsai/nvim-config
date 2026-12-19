@@ -22,6 +22,17 @@ do
     desc = "Toggle current code fold",
   })
 
+  -- Space alone opens the closed fold under the cursor. In diffs it also closes
+  -- it again. Space is the leader too, so this runs after 'timeoutlen'.
+  vim.keymap.set("n", "<Space>", function()
+    local on_closed_fold = vim.fn.foldclosed(".") ~= -1
+    local in_diff_fold = vim.wo.diff and vim.fn.foldlevel(".") > 0
+    return (on_closed_fold or in_diff_fold) and "za" or "<Space>"
+  end, {
+    expr = true,
+    desc = "Open fold under cursor",
+  })
+
   vim.keymap.set("n", "<leader>z", "zM", {
     noremap = true,
     silent = true,
@@ -324,6 +335,13 @@ do
       resize(cmd_key, vim.v.count1)
     end, { desc = 'Resize window (press/hold key to repeat)' })
   end
+  -- gc toggles the comment on the current line (3gc: three lines). With a
+  -- selection, Neovim's default visual gc handles it. gcc is removed so that gc
+  -- fires right away instead of waiting for a second c.
+  pcall(vim.keymap.del, 'n', 'gcc')
+  vim.keymap.set('n', 'gc', function()
+    return require('vim._comment').operator() .. '_'
+  end, { expr = true, desc = 'Toggle comment line' })
   vim.keymap.set('n', 'N', '<cmd>bnext<CR>', { desc = 'Go to next buffer' })
   vim.keymap.set('n', 'P', '<cmd>bprevious<CR>', { desc = 'Go to previous buffer' })
   vim.keymap.set('n', '<C-n>', 'n', { desc = 'Next search result' })

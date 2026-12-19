@@ -12,8 +12,6 @@ local palette = {
   overlay1 = '#7f849c',
   overlay2 = '#9399b2',
 
-  subtext0 = '#cdd6f4',
-  subtext1 = '#cdd6f4',
   text = '#cdd6f4',
 
   rosewater = '#f5e0dc',
@@ -29,8 +27,13 @@ local palette = {
   sky = '#94e2d5',
   sapphire = '#74c7ec',
   blue = '#8cb4f5',
-  lavender = '#cdd6f4',
 }
+
+-- Catppuccin uses these names internally and falls back to its own greys when
+-- they are missing, so point them all at `text`.
+for _, name in ipairs { 'subtext0', 'subtext1', 'lavender' } do
+  palette[name] = palette.text
+end
 
 require('catppuccin').setup {
   flavour = 'mocha',
@@ -51,9 +54,10 @@ require('catppuccin').setup {
   },
 
   custom_highlights = function(colors)
-    local float = { bg = colors.base }
-    local border = { fg = colors.surface1, bg = colors.base }
-    local transparent = 'NONE'
+    -- Completion menu, docs, signature help and Telescope.
+    local popup_bg = '#242424'
+    local float = { bg = popup_bg }
+    local border = { fg = colors.surface1, bg = popup_bg }
     local tag = { fg = colors.base, bg = colors.red, style = { 'bold' } }
     local function tag_bg(bg) return { fg = colors.base, bg = bg, style = { 'bold' } } end
 
@@ -76,16 +80,21 @@ require('catppuccin').setup {
       ['@tag'] = { fg = colors.mauve },
       ['@tag.builtin'] = { fg = colors.mauve },
       htmlTagName = { fg = colors.mauve },
+      -- Classes, interfaces and type aliases are yellow, custom and standard
+      -- library ones alike. Built-in types (string, number) use the text color.
       ['@lsp.type.class'] = { fg = colors.yellow },
       ['@lsp.type.interface'] = { fg = colors.yellow },
       ['@lsp.type.type'] = { fg = colors.yellow },
       ['@lsp.typemod.type.declaration'] = { fg = colors.yellow },
       ['@lsp.typemod.interface.declaration'] = { fg = colors.yellow },
       ['@lsp.mod.defaultLibrary'] = { fg = colors.text },
+      ['@lsp.typemod.class.defaultLibrary'] = { fg = colors.yellow },
+      ['@lsp.typemod.interface.defaultLibrary'] = { fg = colors.yellow },
+      ['@lsp.typemod.type.defaultLibrary'] = { fg = colors.yellow },
       ['@lsp.type.typeParameter'] = { fg = colors.text },
       ['@lsp.typemod.member.defaultLibrary'] = { fg = colors.blue },
-      ['@type'] = { fg = colors.text },
-      ['@type.builtin'] = { fg = colors.text },
+      ['@type'] = { fg = colors.yellow }, -- also covers files without an LSP
+      ['@type.builtin'] = { fg = colors.text }, -- string, number, boolean
       ['@property.css'] = { fg = colors.text },
       ['@property.scss'] = { fg = colors.text },
       -- this, super, self, console, document, window and other built-in globals.
@@ -116,17 +125,17 @@ require('catppuccin').setup {
       ['@string.special.url.comment'] = { fg = colors.overlay0, style = {} }, -- links inside comments
       ['@markup.underline'] = { style = {} },
       ['MatchParen'] = { fg = "#ffd500", bold = true },
-      Pmenu = { fg = colors.text, bg = colors.base },
+      Pmenu = { fg = colors.text, bg = popup_bg },
       PmenuSel = { bg = colors.surface0, style = {} },
       PmenuMatchSel = { style = {} },
       PmenuKindSel = { bg = colors.surface0, fg = colors.blue, style = {} },
-      PmenuSbar = { bg = colors.base },
+      PmenuSbar = { bg = popup_bg },
       PmenuThumb = { bg = colors.surface1 },
 
       BlinkCmpMenu = float,
       BlinkCmpMenuBorder = border,
       BlinkCmpMenuSelection = { bg = colors.surface0, style = {} },
-      BlinkCmpScrollBarGutter = { bg = colors.base },
+      BlinkCmpScrollBarGutter = { bg = popup_bg },
       BlinkCmpScrollBarThumb = { bg = colors.surface1 },
 
       BlinkCmpDoc = float,
@@ -136,15 +145,15 @@ require('catppuccin').setup {
       BlinkCmpSignatureHelp = float,
       BlinkCmpSignatureHelpBorder = border,
 
-      TelescopeNormal = { fg = colors.text, bg = transparent },
-      TelescopePromptNormal = { fg = colors.text, bg = transparent },
-      TelescopeResultsNormal = { fg = colors.text, bg = transparent },
-      TelescopePreviewNormal = { fg = colors.text, bg = transparent },
-      TelescopeBorder = { fg = colors.surface1, bg = transparent },
-      TelescopePromptBorder = { fg = colors.surface1, bg = transparent },
-      TelescopeResultsBorder = { fg = colors.surface1, bg = transparent },
-      TelescopePreviewBorder = { fg = colors.surface1, bg = transparent },
-      TelescopeTitle = { fg = colors.surface2, bg = transparent },
+      TelescopeNormal = { fg = colors.text, bg = popup_bg },
+      TelescopePromptNormal = { fg = colors.text, bg = popup_bg },
+      TelescopeResultsNormal = { fg = colors.text, bg = popup_bg },
+      TelescopePreviewNormal = { fg = colors.text, bg = popup_bg },
+      TelescopeBorder = { fg = colors.surface1, bg = popup_bg },
+      TelescopePromptBorder = { fg = colors.surface1, bg = popup_bg },
+      TelescopeResultsBorder = { fg = colors.surface1, bg = popup_bg },
+      TelescopePreviewBorder = { fg = colors.surface1, bg = popup_bg },
+      TelescopeTitle = { fg = colors.surface2, bg = popup_bg },
 
       TelescopeSelection = { fg = colors.text, bg = colors.surface1, style = {} },
       TelescopeSelectionCaret = { fg = colors.green, bg = colors.surface1, style = {} },
