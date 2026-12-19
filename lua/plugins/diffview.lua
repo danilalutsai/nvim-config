@@ -3,7 +3,7 @@ vim.pack.add { 'https://github.com/sindrets/diffview.nvim' }
 -- Same shades as Claude Code's diff view (palette slots 22/28/52/88 in
 -- ~/.config/ghostty/config): a dark tint for the line, a stronger one for the
 -- changed text.
-local add_line, add_word = "#1a2e22", "#245238"
+local add_line, add_word = "#1B2E22", "#245238"
 local delete_line, delete_word = "#38202a", "#6b2f42"
 
 local function set_diffview_colors()
