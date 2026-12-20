@@ -61,6 +61,7 @@ require('catppuccin').setup {
     local tag = { fg = colors.base, bg = colors.red, style = { 'bold' } }
     local function tag_bg(bg) return { fg = colors.base, bg = bg, style = { 'bold' } } end
 
+
     return {
       Visual = { bg = colors.surface1, style = {} },
       VisualNOS = { bg = colors.surface1, style = {} },
@@ -88,7 +89,7 @@ require('catppuccin').setup {
       ['@lsp.typemod.type.declaration'] = { fg = colors.yellow },
       ['@lsp.typemod.interface.declaration'] = { fg = colors.yellow },
       ['@lsp.mod.defaultLibrary'] = { fg = colors.text },
-      ['@lsp.typemod.class.defaultLibrary'] = { fg = colors.yellow },
+      ['@lsp.typ8k282k28k8k282k28kemod.class.defaultLibrary'] = { fg = colors.yellow },
       ['@lsp.typemod.interface.defaultLibrary'] = { fg = colors.yellow },
       ['@lsp.typemod.type.defaultLibrary'] = { fg = colors.yellow },
       ['@lsp.type.typeParameter'] = { fg = colors.text },
