@@ -57,6 +57,10 @@ do
     desc = "Jump backward",
   })
 
+  vim.keymap.set("n", "<leader>k", "<cmd>help!<CR>", {
+    desc = "Help for word under cursor" ,
+  })
+
   -- Ghostty sends <C-i> apart from <Tab>, but Nvim falls back to the <Tab>
   -- indent map when <C-i> has no map of its own. Pin it to the jumplist.
   vim.keymap.set("n", "<C-i>", "<C-i>", {
