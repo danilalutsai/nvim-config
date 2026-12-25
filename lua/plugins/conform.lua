@@ -1,4 +1,13 @@
 vim.pack.add { 'https://github.com/stevearc/conform.nvim' }
+
+-- Projects with a Biome config use Biome (same rules as their CI); everything else uses Prettier.
+local function biome_or_prettier(bufnr)
+  if vim.fs.root(bufnr, { 'biome.json', 'biome.jsonc', '.biome.json', '.biome.jsonc' }) then
+    return { 'biome-organize-imports', 'biome' }
+  end
+  return { 'prettierd', 'prettier', stop_after_first = true }
+end
+
 require('conform').setup {
   notify_on_error = false,
   format_on_save = function(bufnr)
@@ -13,18 +22,18 @@ require('conform').setup {
     lsp_format = 'fallback',
   },
   formatters_by_ft = {
-    json = { 'prettierd', 'prettier', stop_after_first = true },
-    jsonc = { 'prettierd', 'prettier', stop_after_first = true },
+    json = biome_or_prettier,
+    jsonc = biome_or_prettier,
     json5 = { 'prettierd', 'prettier', stop_after_first = true },
     html = { 'prettierd', 'prettier', stop_after_first = true },
-    css = { 'prettierd', 'prettier', stop_after_first = true },
+    css = biome_or_prettier,
     scss = { 'prettierd', 'prettier', stop_after_first = true },
     less = { 'prettierd', 'prettier', stop_after_first = true },
-    vue = { 'prettierd', 'prettier', stop_after_first = true },
-    javascript = { 'prettierd', 'prettier', stop_after_first = true },
-    javascriptreact = { 'prettierd', 'prettier', stop_after_first = true },
-    typescript = { 'prettierd', 'prettier', stop_after_first = true },
-    typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+    vue = biome_or_prettier,
+    javascript = biome_or_prettier,
+    javascriptreact = biome_or_prettier,
+    typescript = biome_or_prettier,
+    typescriptreact = biome_or_prettier,
     c = { 'clang_format' },
     -- ruff_organize_imports sorts, ruff_format rewrites. Both ship inside the
     -- same ruff binary mason installs for the LSP.
