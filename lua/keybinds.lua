@@ -58,7 +58,7 @@ do
   })
 
   vim.keymap.set("n", "<leader>k", "<cmd>help!<CR>", {
-    desc = "Help for word under cursor" ,
+    desc = "Help for word under cursor",
   })
 
   -- Ghostty sends <C-i> apart from <Tab>, but Nvim falls back to the <Tab>
